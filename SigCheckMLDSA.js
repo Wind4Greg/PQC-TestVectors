@@ -13,7 +13,9 @@ const { bytesToHex, concatBytes, equalBytes, hexToBytes } = utils;
 
 
 
-const seed = randomBytes(32); // seed is optional
+// const seed = randomBytes(32); // seed is optional
+const seed = hexToBytes("5a8aab750c4d288974ec3f846f224db0acd40a56b87a7bf66893a2758a628996");
+console.log(`seed: ${bytesToHex(seed)}`);
 const keys44 = ml_dsa44.keygen(seed);
 const keys65 = ml_dsa65.keygen(seed);
 const keys87 = ml_dsa87.keygen(seed);

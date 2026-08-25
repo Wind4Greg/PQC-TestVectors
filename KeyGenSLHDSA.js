@@ -12,6 +12,14 @@ Byte prefixes for slhdsa-sha2-128s-pub: 0xa024
 Byte prefixes for slhdsa-sha2-192s-pub: 0xa424
 Byte prefixes for slhdsa-sha2-256s-pub: 0xa824
 
+slhdsa-sha2-128s-priv	key	0x131d	draft	SLH-DSA-SHA2-128s private key; as specified by FIPS 205
+slhdsa-sha2-192s-priv	key	0x1321	draft	SLH-DSA-SHA2-192s private key; as specified by FIPS 205
+slhdsa-sha2-256s-priv	key	0x1325	draft	SLH-DSA-SHA2-256s private key; as specified by FIPS 205
+	
+Byte prefixes for slhdsa-sha2-128s-priv: 0x9d26
+Byte prefixes for slhdsa-sha2-192s-priv: 0xa126
+Byte prefixes for slhdsa-sha2-256s-priv: 0xa526
+
 */
 
 import { mkdir, readFile, writeFile } from "fs/promises";
@@ -31,6 +39,9 @@ const prefixVarints = [
   { name: "slhdsa-sha2-128s-pub", codeVarint: 0x1220 },
   { name: "slhdsa-sha2-192s-pub", codeVarint: 0x1224 },
   { name: "slhdsa-sha2-256s-pub", codeVarint: 0x1228 },
+  { name: "slhdsa-sha2-128s-priv", codeVarint: 0x131d },
+  { name: "slhdsa-sha2-192s-priv", codeVarint: 0x1321 },
+  { name: "slhdsa-sha2-256s-priv", codeVarint: 0x1325 },
 ];
 
 function printBytePrefixes() {
@@ -53,6 +64,10 @@ const SLHDSA_SHA2_128S = new Uint8Array([0xa0, 0x24]);
 const SLHDSA_SHA2_192S = new Uint8Array([0xa4, 0x24]);
 const SLHDSA_SHA2_256S = new Uint8Array([0xa8, 0x24]);
 
+const SLHDSA_SHA2_128S_PRIV = new Uint8Array([0x9d, 0x26]); // slhdsa-sha2-128s-priv: 0x9d26
+const SLHDSA_SHA2_192S_PRIV = new Uint8Array([0xa1, 0x26]); // slhdsa-sha2-192s-priv: 0xa126
+const SLHDSA_SHA2_256S_PRIV = new Uint8Array([0xa5, 0x26]); // slhdsa-sha2-256s-priv: 0xa526
+
 const baseDir = "./temp/";
 
 const keys128 = slh_dsa_sha2_128s.keygen();
@@ -65,6 +80,9 @@ const allKeys = {
     publicKeyMultibase: base64url.encode(
       concatBytes(SLHDSA_SHA2_128S, keys128.publicKey),
     ),
+    secretKeyMultibase: base64url.encode(
+      concatBytes(SLHDSA_SHA2_128S_PRIV, keys128.secretKey),
+    ),
   },
   slh192s: {
     publicKeyHex: bytesToHex(keys192.publicKey),
@@ -72,12 +90,18 @@ const allKeys = {
     publicKeyMultibase: base64url.encode(
       concatBytes(SLHDSA_SHA2_192S, keys192.publicKey),
     ),
+    secretKeyMultibase: base64url.encode(
+      concatBytes(SLHDSA_SHA2_192S_PRIV, keys192.secretKey),
+    ),
   },
   slh256s: {
     publicKeyHex: bytesToHex(keys256.publicKey),
     secretKeyHex: bytesToHex(keys256.secretKey),
     publicKeyMultibase: base64url.encode(
       concatBytes(SLHDSA_SHA2_256S, keys256.publicKey),
+    ),
+    secretKeyMultibase: base64url.encode(
+      concatBytes(SLHDSA_SHA2_256S_PRIV, keys256.secretKey),
     ),
   },
 };

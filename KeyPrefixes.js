@@ -5,7 +5,8 @@ const { encode, decode } = pkg;
 
 const prefixVarints = [
   { name: "mldsa44-priv", codeVarint: 0x1317 },
-  { name: "slhdsa-sha2-128s-priv",  codeVarint:  0x131d},
+  { name: "mldsa44-priv-seed", codeVarint: 0x131a },
+  { name: "slhdsa-sha2-128s-priv",  codeVarint:  0x131d },
   { name: "falcon512-priv", codeVarint: 0x1321 },
   { name: "sqisign-1-priv", codeVarint: 0x1322 },
 ];
