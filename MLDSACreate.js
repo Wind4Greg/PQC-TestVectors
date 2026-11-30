@@ -142,7 +142,7 @@ for (let testCase of testCases) {
   // writeFile(fileName, bytesToHex(combinedHash));
 
   // Sign
-  let signature = testCase.sigFunc.sign(combinedHash, secretKey);
+  let signature = testCase.sigFunc.sign(combinedHash, secretKey, {extraEntropy: false});
   // writeFile(
   //   baseDir + "sigHex" + testCase.keyType.toUpperCase() + ".txt",
   //   bytesToHex(signature),
