@@ -1,11 +1,22 @@
 {
+  "name": "pqc-testvector-generation",
   "type": "module",
+  "version": "1.0.0",
+  "description": "Test vector generation for the VC-DI-Quantum-Resistant non-SD cryptosuites",
+  "scripts": {
+    "gen": "node tools/generate.js",
+    "gen:check": "node tools/generate.js --check",
+    "test": "node tools/generate.js --verify-only",
+    "export:qr": "node tools/exportQRSpec.js",
+    "check:keys": "node tools/keygen.js --check"
+  },
+  "author": "Dr. Greg M. Bernstein",
+  "license": "ISC",
   "dependencies": {
     "@noble/curves": "^2.0.1",
     "@noble/hashes": "^2.0.1",
     "@noble/post-quantum": "^0.6.0",
     "canonicalize": "^2.1.0",
-    "deep-equal": "^2.2.3",
     "jsonld": "^9.0.0",
     "multiformats": "^13.4.2",
     "varint": "^6.0.0"
