@@ -14,9 +14,15 @@
       <suite>/signed-<suite>.json
 
     The spec only shows the security category 1/2 suites, so only those are
-    exported, and each key file only has that parameter set's keys. Updating
-    the spec is then a single copy:
-      cp -r output/qr-spec/. <spec repo>/testVectors/
+    exported, and each key file only has that parameter set's keys.
+
+    SQIsign is NOT exported: its test vectors in the spec are maintained
+    separately (they come from the SQIsign reference implementation). Shared
+    files are merged rather than overwritten: if <out>/commonAlgs/
+    hashing-combined.json already exists, entries for suites this script
+    doesn't export (e.g. SQIsign) are kept. So update the spec by exporting
+    straight into it:
+      node tools/exportQRSpec.js --out <spec repo>/testVectors
 
     NOTE: inputs/Keys*.json in the spec are shared with the selective
     disclosure (pqc-sd) test vectors, which must use the same keys.
@@ -28,7 +34,8 @@ import { repoPath } from "../lib/paths.js";
 import { proofOptionsFile, unsignedDocFile } from "../lib/inputs.js";
 import { signedDocPath, suites } from "../lib/suites.js";
 
-const SPEC_PARAMETER_SETS = ["mldsa44", "slhdsa128", "falcon512", "sqisign1"];
+// SQIsign is maintained separately in the spec, see above
+const SPEC_PARAMETER_SETS = ["mldsa44", "slhdsa128", "falcon512"];
 // Suite whose filled in proof options the spec shows as an example
 const PROOF_OPTIONS_EXAMPLE = "slhdsa128-rdfc-2024";
 // Transformation outputs the spec shows (for JCS the hash doesn't matter)
@@ -77,11 +84,19 @@ for (const t of SPEC_TRANSFORMS) {
   await copy(commonDir + `transform-${t}.txt`, `commonAlgs/transform-${t}.txt`);
 }
 const allHashes = await readJSON(commonDir + "hashing-combined.json");
-const hashes = {};
+// Merge into an existing file, keeping entries for suites not exported here
+let hashes = {};
+try {
+  hashes = await readJSON(path.join(outDir, "commonAlgs/hashing-combined.json"));
+} catch {
+  // no existing file
+}
 for (const s of specSuites) {
   await copy(commonDir + `proofConfig-${s.cryptosuite}.txt`, `commonAlgs/proofConfig-${s.cryptosuite}.txt`);
   hashes[s.cryptosuite] = allHashes[s.cryptosuite];
 }
+const kept = Object.keys(hashes).filter((k) => !specSuites.some((s) => s.cryptosuite === k));
+if (kept.length > 0) console.log(`hashing-combined.json: kept existing entries for ${kept.join(", ")}`);
 await write("commonAlgs/hashing-combined.json", hashes);
 
 // Signed documents
