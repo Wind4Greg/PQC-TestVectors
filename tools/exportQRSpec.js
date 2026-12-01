@@ -13,8 +13,10 @@
       commonAlgs/hashing-combined.json
       <suite>/signed-<suite>.json
 
-    The spec only shows the security category 1/2 suites, so only those are
-    exported, and each key file only has that parameter set's keys.
+    The spec shows the security category 1/2 suites and ML-DSA-65 (category
+    3, which also has a selective disclosure suite, mldsa65-sd-2024), so only
+    those are exported, and each key file only has those parameter sets'
+    keys.
 
     SQIsign is NOT exported: its test vectors in the spec are maintained
     separately (they come from the SQIsign reference implementation). Shared
@@ -35,7 +37,7 @@ import { proofOptionsFile, unsignedDocFile } from "../lib/inputs.js";
 import { signedDocPath, suites } from "../lib/suites.js";
 
 // SQIsign is maintained separately in the spec, see above
-const SPEC_PARAMETER_SETS = ["mldsa44", "slhdsa128", "falcon512"];
+const SPEC_PARAMETER_SETS = ["mldsa44", "mldsa65", "slhdsa128", "falcon512"];
 // Suite whose filled in proof options the spec shows as an example
 const PROOF_OPTIONS_EXAMPLE = "slhdsa128-rdfc-2024";
 // Transformation outputs the spec shows (for JCS the hash doesn't matter)

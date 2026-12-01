@@ -36,7 +36,7 @@ Each parameter set has an `-rdfc-2024` suite (RDF Dataset Canonicalization) and 
 | Falcon | `falcon512`, `falcon1024` (fixed length "padded" signatures) | SHA-256, SHA-512 | @noble/post-quantum |
 | SQIsign | `sqisign1` | SHA-256 | external C implementation, see below |
 
-The suites are defined in [lib/suites.js](lib/suites.js). The spec only shows the category 1/2 suites (`mldsa44`, `slhdsa128`, `falcon512`, `sqisign1`). The others are generated as a check on the higher security parameter sets.
+The suites are defined in [lib/suites.js](lib/suites.js). The spec shows the category 1/2 suites (`mldsa44`, `slhdsa128`, `falcon512`, `sqisign1`) and `mldsa65` (category 3, which also has the selective disclosure suite `mldsa65-sd-2024`). The others are generated as a check on the higher security parameter sets.
 
 ### Deterministic signatures
 
