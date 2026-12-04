@@ -56,6 +56,7 @@ for (const test of tests) {
       await createProof(document, proofOptions, {
         canonScheme: test.canonScheme,
         hash,
+        injectContext: test.canonScheme === "jcs",
         sign: (msg) => p256.sign(sha256(msg), privateKey, sigOpts),
         encode: (bytes) => base58btc.encode(bytes),
       });
@@ -72,6 +73,7 @@ for (const test of tests) {
   const { verified } = await verifyProof(signedDocument, {
     canonScheme: test.canonScheme,
     hash,
+    hoistContext: test.canonScheme === "jcs",
     decode: (str) => base58btc.decode(str),
     verify: (sig, msg) => p256.verify(sig, sha256(msg), publicKey, sigOpts),
   });

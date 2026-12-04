@@ -43,6 +43,7 @@ for (const suite of selected) {
     ({ verified } = await verifyProof(signedDocument, {
       canonScheme: suite.canonScheme,
       hash: suite.hash,
+      hoistContext: suite.hoistContext,
       decode: (str) => base64url.decode(str),
       verify,
     }));

@@ -29,6 +29,7 @@ for (const suite of selected) {
     {
       canonScheme: suite.canonScheme,
       hash: suite.hash,
+      injectContext: suite.injectContext,
       sign: (msg) => suite.signer.sign(msg, keys.secretKey),
       encode: (bytes) => base64url.encode(bytes),
     },
